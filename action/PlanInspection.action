@@ -45,6 +45,11 @@ float64 pass_tolerance_rad
 uint32 batch_viewpoints
 float64 min_committed_time_s
 float64 target_committed_time_s
+# Visiting order. Empty or "nearest" keeps the joint-cost order. "rings" flies one lap per height band, bottom to top,
+# alternating direction, and keeps that order (only IK branches are re-optimised). ring_layer_height_m <= 0 picks the
+# number of bands from the viewpoint count.
+string route_order
+float64 ring_layer_height_m
 # Run the optional trajectory refinement (budget 0.2 s per chunk) and scene-scoped route recovery.
 bool enable_refinement
 bool enable_recovery
