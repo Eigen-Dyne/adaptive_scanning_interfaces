@@ -57,6 +57,10 @@ bool enable_recovery
 float64 heartbeat_timeout_s
 # Directory the planner may write its report into (created if missing). Empty means no files.
 string output_dir
+# plan_only=true only: plan from this arm state instead of the measured one, so a recorded run can be replayed without moving the
+# (simulated) arm. Joint names and positions pair up; joints not listed keep their measured value. Empty uses the measured state.
+string[] start_joint_names
+float64[] start_joint_positions
 ---
 bool success
 string message

@@ -20,6 +20,10 @@ float64 screening_step_rad
 float64 joint_5_dither_deg
 float64 joint_6_dither_deg
 float64 candidate_clearance_m
+# Optional, with use_local_scene: plan from this arm state instead of the measured one (replay of a recorded run).
+# Joint names and positions pair up; joints not listed keep their measured value. Empty uses the measured state.
+string[] start_joint_names
+float64[] start_joint_positions
 ---
 bool success
 bool complete
